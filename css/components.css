@@ -5,7 +5,8 @@
 
 .project-card {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: stretch;
   min-height: 440px;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -19,6 +20,8 @@
 
 .project-visual {
   position: relative;
+  min-width: 0;
+  align-self: stretch;
   display: grid;
   min-height: 380px;
   place-items: center;
@@ -95,6 +98,8 @@
 }
 
 .project-content {
+  min-width: 0;
+  overflow-wrap: break-word;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -146,7 +151,7 @@
 .statement-grid,
 .two-column {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: clamp(30px, 8vw, 100px);
 }
 
@@ -226,19 +231,24 @@
   display: none;
 }
 
-.project-photo img {
+/* Regular photos fill their entire panel. */
+.project-photo > img {
   position: absolute;
   inset: 0;
-
   width: 100%;
   height: 100%;
-
+  max-width: none;
+  max-height: none;
+  margin: 0;
   display: block;
-
   object-fit: cover;
   object-position: center;
 }
 
+/* Only explicitly marked diagrams are shown uncropped. */
+.project-photo.full-image > img {
+  object-fit: contain;
+}
 
 /* =========================================
    TABLETS / SMALL LAPTOPS
@@ -265,7 +275,7 @@
   .statement-grid,
   .two-column,
   .section-heading {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .section-heading h2,
@@ -286,7 +296,8 @@
 
   .project-visual,
   .project-card:nth-child(even) .project-visual {
-    min-height: 420px;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
     border: 0;
     border-bottom: 1px solid var(--line);
   }
@@ -347,7 +358,8 @@
   }
 
   .brand {
-    flex-shrink: 0;
+    min-width: 0;
+    flex-shrink: 1;
     font-size: 0.9rem;
   }
 
@@ -402,7 +414,7 @@
   }
 
   .hero-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
 
@@ -436,7 +448,7 @@
   }
 
   .project-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 0;
     border-radius: 18px;
   }
@@ -454,10 +466,6 @@
     border-bottom: 1px solid var(--line);
   }
 
-  .project-photo img {
-    object-fit: cover;
-    object-position: center;
-  }
 
   .project-content {
     min-height: 0;
@@ -499,7 +507,7 @@
 
   .statement-grid,
   .two-column {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 
@@ -615,7 +623,7 @@
 
 .research-card {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   overflow: hidden;
   border: 1px solid #292d31;
   border-radius: 24px;
@@ -623,23 +631,25 @@
 }
 
 .research-image {
+  position: relative;
+  min-width: 0;
   min-height: 430px;
   overflow: hidden;
 }
 
 .research-image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   display: block;
   object-fit: contain;
-  transition: transform 0.4s ease;
 }
 
-.research-card:hover .research-image img {
-  transform: scale(1.03);
-}
 
 .research-content {
+  min-width: 0;
+  overflow-wrap: break-word;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -650,6 +660,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 20px;
   margin-bottom: 22px;
 }
@@ -711,12 +722,12 @@
 
 @media (max-width: 850px) {
   .research-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .research-image {
-    min-height: 300px;
-    max-height: 420px;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
   .research-content {
@@ -735,7 +746,8 @@
   }
 
   .research-image {
-    min-height: 230px;
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
   .research-content {
@@ -797,206 +809,162 @@
 /* ========================================
    PERSONAL PHOTO CAROUSEL
    ======================================== */
-
-/* Make carousel fill the entire left column */
 .project-card:has(#personalCarousel) {
-    align-items: stretch;
-    margin-top: 40px;
-    overflow: hidden;
+  margin-top: 40px;
 }
 
 #personalCarousel {
-    position: relative !important;
-    display: block !important;
-    width: 100%;
-    height: 100%;
-    min-height: 520px;
-    overflow: hidden !important;
-    background: #10151c;
-    border-radius: 14px 0 0 14px;
-    isolation: isolate;
-    align-self: stretch;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 520px;
+  overflow: hidden;
+  background: #10151c;
+  isolation: isolate;
+  align-self: stretch;
 }
 
-/* Make the photo fill the available height */
-#personalCarousel .carousel-slides > img.carousel-slide {
-    object-fit: cover !important;
-    transform: none !important;
+#personalCarousel::before,
+#personalCarousel::after {
+  display: none;
 }
 
-/* Place all slides in one fixed area */
 #personalCarousel .carousel-slides {
-    position: absolute !important;
-    inset: 0;
-    display: block !important;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
-/* Hide inactive images */
 #personalCarousel .carousel-slides > img.carousel-slide {
-    position: absolute !important;
-    inset: 0;
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    margin: 0 !important;
-    object-fit: contain !important;
-    object-position: center;
-
-    transform: scale(1.15); /* ADD THIS */
-
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transition: opacity 0.6s ease;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease;
 }
 
-/* Show only active photo */
 #personalCarousel .carousel-slides > img.carousel-slide.active {
-    opacity: 1 !important;
-    visibility: visible !important;
+  opacity: 1;
+  visibility: visible;
 }
 
-/* Previous / next arrows */
 #personalCarousel .carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 38px;
-    height: 38px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.6);
-    color: white;
-    font-size: 20px;
-    cursor: pointer;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
 }
 
-#personalCarousel .prev {
-    left: 12px;
-}
+#personalCarousel .prev { left: 12px; }
+#personalCarousel .next { right: 12px; }
 
-#personalCarousel .next {
-    right: 12px;
-}
-
-/* Navigation dots */
 #personalCarousel .carousel-dots {
-    position: absolute;
-    bottom: 14px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    display: flex;
-    gap: 8px;
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: calc(100% - 24px);
 }
 
-/* Restore original project images */
-.project-photo img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: center;
+#personalCarousel .carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid white;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5);
+  cursor: pointer;
 }
 
-/* Only IC Design and Radar Board */
-.project-photo.full-image img {
-    object-fit: contain;
-    object-position: center;
-}
+#personalCarousel .carousel-dot.active { background: white; }
 
-/* Fix cropped portfolio images */
-
-.project-visual,
-.project-photo,
-.research-image {
-    overflow: hidden;
-    height: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.project-visual img,
-.project-photo img,
-.research-image img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    display: block;
-}
-
-/* Fix presentation slides */
-
+/* ========================================
+   PRESENTATION SLIDES
+   ======================================== */
 .presentation {
-    width: 100%;
-    min-width: 0;
-    grid-column: 1 / -1;
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 1000px;
+  min-width: 0;
+  margin: 24px auto 0;
+  box-sizing: border-box;
 }
 
 .presentation img {
-    width: 100%;
+  display: block;
+  position: static;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.presentation .slide-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+}
+
+.presentation button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 16px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.presentation button:hover { opacity: .7; }
+
+/* Responsive exceptions for diagrams and carousels only. */
+@media (max-width: 850px) {
+  .project-card .project-photo.full-image {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  #personalCarousel {
+    min-height: 0;
     height: auto;
-    max-height: none;
-    aspect-ratio: auto;
-    object-fit: contain;
-    display: block;
+    aspect-ratio: 4 / 3;
+    order: 0;
+  }
 }
 
-/* Display full engineering diagrams without cropping */
-
-.project-photo.full-image {
-    position: relative;
-    overflow: hidden;
-    background: #131719;
+@media (max-width: 390px) {
+  .site-header { flex-wrap: wrap; }
 }
 
-.project-photo.full-image img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain !important;
-    object-position: center;
-    transform: none;
-}
-
-/* Restore original project photo containers */
-.project-card .project-visual.project-photo {
-    position: relative !important;
-    display: grid !important;
-    align-self: stretch !important;
-    overflow: hidden !important;
-}
-
-/* Restore ALL regular project photos */
-.project-card .project-photo:not(.full-image) > img {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: cover !important;
-    object-position: center !important;
-}
-
-/* Only IC Design and Radar Board */
-.project-card .project-photo.full-image > img {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: contain !important;
-    object-position: center !important;
+@media (prefers-reduced-motion: reduce) {
+  #personalCarousel .carousel-slide { transition: none; }
 }
