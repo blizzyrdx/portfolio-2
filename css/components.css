@@ -970,3 +970,33 @@
     object-position: center;
     transform: none;
 }
+
+/* Restore original project photo containers */
+.project-card .project-visual.project-photo {
+    position: relative !important;
+    display: grid !important;
+    align-self: stretch !important;
+    overflow: hidden !important;
+}
+
+/* Restore ALL regular project photos */
+.project-card .project-photo:not(.full-image) > img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+/* Only IC Design and Radar Board */
+.project-card .project-photo.full-image > img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
