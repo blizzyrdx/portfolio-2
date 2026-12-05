@@ -931,3 +931,41 @@
         border-radius: 14px 14px 0 0;
     }
 }
+
+/* Fix cropped portfolio images */
+
+.project-visual,
+.project-photo,
+.research-image {
+    overflow: hidden;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-visual img,
+.project-photo img,
+.research-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* Fix presentation slides */
+
+.presentation {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+}
+
+.presentation img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: auto;
+    object-fit: contain;
+    display: block;
+}
