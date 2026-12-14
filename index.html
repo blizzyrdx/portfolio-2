@@ -269,9 +269,10 @@
         <div class="body-copy">
           <p>
             My work sits at the intersection of electrical engineering, computer
-            engineering, and mechanical design. 
+            engineering, computer science, and mechanical design. 
             While I'm currently focused on electrical and computer engineering. 
-            I have strong mechanical design skills and experience with CAD, 3D printing, as well as coding in Python, C, and C++.
+            I have strong mechanical design skills and experience with CAD, 3D printing, as well as coding in Python, C, and C++. Furthermore,
+            I also like to explore making ROBLOX games in my free time.
           </p>
         </div>
       </div>
@@ -304,71 +305,3 @@
   <footer class="footer shell">
     <p>© 2026 Kirk Ventura</p>
   </footer>
-
-  <script>
-document.addEventListener("DOMContentLoaded", () => {
-    const carousel = document.getElementById("personalCarousel");
-    if (!carousel) return;
-
-    const slides = carousel.querySelectorAll(".carousel-slide");
-    const dotsContainer = carousel.querySelector(".carousel-dots");
-    const prevButton = carousel.querySelector(".prev");
-    const nextButton = carousel.querySelector(".next");
-
-    if (!slides.length) return;
-
-    let currentIndex = 0;
-    let interval;
-
-    slides.forEach((slide, index) => {
-        const dot = document.createElement("button");
-        dot.className = "carousel-dot";
-        dot.type = "button";
-        dot.setAttribute("aria-label", `Show photo ${index + 1}`);
-        dot.addEventListener("click", () => {
-            showSlide(index);
-            resetTimer();
-        });
-        dotsContainer.appendChild(dot);
-    });
-
-    const dots = carousel.querySelectorAll(".carousel-dot");
-
-    function showSlide(index) {
-        currentIndex = (index + slides.length) % slides.length;
-
-        slides.forEach((slide, i) => {
-            slide.classList.toggle("active", i === currentIndex);
-        });
-
-        dots.forEach((dot, i) => {
-            dot.classList.toggle("active", i === currentIndex);
-        });
-    }
-
-    function nextSlide() {
-        showSlide(currentIndex + 1);
-    }
-
-    function resetTimer() {
-        clearInterval(interval);
-        interval = setInterval(nextSlide, 4000);
-    }
-
-    prevButton.addEventListener("click", () => {
-        showSlide(currentIndex - 1);
-        resetTimer();
-    });
-
-    nextButton.addEventListener("click", () => {
-        nextSlide();
-        resetTimer();
-    });
-
-    showSlide(0);
-    resetTimer();
-});
-</script>
-
-</body>
-</html>
